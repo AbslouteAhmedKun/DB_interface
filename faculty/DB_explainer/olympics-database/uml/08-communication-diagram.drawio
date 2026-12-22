@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-21T12:00:00.000Z" agent="Olympics DB UML generator" version="24.7.17" type="device">
+  <diagram id="352c073db60e0007" name="08 Communication - Result registration collaboration">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="840" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Communication diagram — result registration collaboration" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#09555B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="14" width="1400" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="UML 2.5 · object links with numbered messages · same flow as the sequence diagram" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#52696E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="48" width="1200" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" value="«actor»&lt;br&gt;&lt;b&gt;Event Manager&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF6F5;strokeColor=#0B6F76;strokeWidth=1.6;fontSize=10;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="190" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="«object»&lt;br&gt;&lt;u&gt;:ResultEntryUI&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#0B4D6A;strokeWidth=1.6;fontSize=10;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="400" y="170" width="220" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="«object»&lt;br&gt;&lt;u&gt;:ApplicationService&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;validation · transaction boundary&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#0B4D6A;strokeWidth=1.6;fontSize=10;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="840" y="166" width="250" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="dbms" value="«object»&lt;br&gt;&lt;u&gt;:DBMS&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;SQL Server · OLYMPICS instance&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#0B4D6A;strokeWidth=1.6;fontSize=10;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="166" width="240" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="event" value="«object»&lt;br&gt;&lt;u&gt;:event&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;event_id = 1 · games_id = 1&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#0B4D6A;strokeWidth=1.6;fontSize=10;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1830" y="80" width="280" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_games" value="«object»&lt;br&gt;&lt;u&gt;:athlete_games&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;athlete_id = 1 · games_id = 1&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#0B4D6A;strokeWidth=1.6;fontSize=10;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1830" y="250" width="280" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="result" value="«object»&lt;br&gt;&lt;u&gt;:result&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;PK (event_id, athlete_id) · buffered row&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#0B4D6A;strokeWidth=1.6;fontSize=10;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1830" y="430" width="280" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="log" value="«object»&lt;br&gt;&lt;u&gt;:TransactionLog&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;WAL records&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#0B4D6A;strokeWidth=1.6;fontSize=10;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1830" y="630" width="280" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="lnk_actor_ui" value="1: submitResult(result)&lt;br&gt;return: error / confirmation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=9;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor" target="ui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lnk_ui_app" value="2: call usp_register_result(result)&lt;br&gt;return: error / success" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=9;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ui" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lnk_app_dbms" value="3: EXEC usp_register_result&lt;br&gt;4: BEGIN TRANSACTION&lt;br&gt;5: check event in Games&lt;br&gt;6: ensure athlete_games row&lt;br&gt;7: INSERT INTO result&lt;br&gt;8: COMMIT&lt;br&gt;9: CATCH ROLLBACK + THROW&lt;br&gt;return: success / error" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=9;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="app" target="dbms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lnk_dbms_event" value="SELECT event&lt;br&gt;WHERE event_id = ?&lt;br&gt;AND games_id = ?&lt;br&gt;return: found / not found" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=9;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dbms" target="event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lnk_dbms_ag" value="check athlete_games row&lt;br&gt;opt: INSERT INTO athlete_games" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=9;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dbms" target="athlete_games">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lnk_dbms_result" value="INSERT INTO result&lt;br&gt;check PK, FKs, CHECK rules" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=9;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dbms" target="result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lnk_dbms_log" value="rollback &amp;#8594; write ABORT record&lt;br&gt;commit &amp;#8594; write COMMIT + flush" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=9;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dbms" target="log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Numbering follows the main success path. usp_register_result receives @event_id, @athlete_id, @games_id, @country_id, @score, @rank and @medal. Any error runs CATCH: rollback and THROW. The trigger trg_event_referee_sport is separate from this flow." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#52696E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="770" width="1900" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

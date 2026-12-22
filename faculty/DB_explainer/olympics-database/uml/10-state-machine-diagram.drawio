@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-21T12:00:00.000Z" agent="Olympics DB UML generator" version="24.7.17" type="device">
+  <diagram id="77049e0a025ca34f" name="10 State machine - Transaction states">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="880" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="State machine diagram — transaction states" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#09555B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="14" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="UML 2.5 · lifecycle of one result-entry transaction in SQL Server" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#52696E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="48" width="900" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="initial" value="" style="ellipse;html=1;fillColor=#13292E;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="385" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="active" value="&lt;b&gt;Active&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9.5px&quot; color=&quot;#52696E&quot;&gt;transaction is running&lt;/font&gt;" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.8;fontSize=12;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="150" y="340" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="partial" value="&lt;b&gt;Partially committed&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9.5px&quot; color=&quot;#52696E&quot;&gt;last statement done&lt;/font&gt;" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#FFF4DC;strokeColor=#D98200;strokeWidth=1.8;fontSize=12;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="520" y="340" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="committed" value="&lt;b&gt;Committed&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9.5px&quot; color=&quot;#52696E&quot;&gt;durable and permanent&lt;/font&gt;" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#E5F4EA;strokeColor=#1C7A45;strokeWidth=1.8;fontSize=12;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="980" y="250" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="failed" value="&lt;b&gt;Failed&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9.5px&quot; color=&quot;#52696E&quot;&gt;error detected&lt;/font&gt;" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#FDECEA;strokeColor=#B42318;strokeWidth=1.8;fontSize=12;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="520" y="590" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="aborted" value="&lt;b&gt;Aborted&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9.5px&quot; color=&quot;#52696E&quot;&gt;rolled back / undone&lt;/font&gt;" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#FDECEA;strokeColor=#B42318;strokeWidth=1.8;fontSize=12;fontColor=#13292E;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="950" y="590" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="final_ok_out" value="" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#13292E;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="285" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="final_ok_in" value="" style="ellipse;html=1;fillColor=#13292E;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1318" y="293" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="final_abort_out" value="" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#13292E;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="625" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="final_abort_in" value="" style="ellipse;html=1;fillColor=#13292E;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1258" y="633" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="note_active" value="&lt;b&gt;Active&lt;/b&gt;&lt;br&gt;Changes are buffered in memory; the transaction is not durable yet." style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FFF9E8;strokeColor=#D98200;strokeWidth=1.2;fontSize=11;fontColor=#4A3A18;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="95" y="504" width="315" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="note_partial" value="&lt;b&gt;Partially committed&lt;/b&gt;&lt;br&gt;All statements ran and COMMIT is requested; the log is not flushed yet." style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FFF9E8;strokeColor=#D98200;strokeWidth=1.2;fontSize=11;fontColor=#4A3A18;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="760" y="492" width="360" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="note_committed" value="&lt;b&gt;Committed&lt;/b&gt;&lt;br&gt;The COMMIT log record is flushed (WAL); changes are durable and permanent." style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FFF9E8;strokeColor=#D98200;strokeWidth=1.2;fontSize=11;fontColor=#4A3A18;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="950" y="120" width="360" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="note_failed" value="&lt;b&gt;Failed → Aborted&lt;/b&gt;&lt;br&gt;The DBMS detects an error, then undo uses the log; no partial result remains." style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FFF9E8;strokeColor=#D98200;strokeWidth=1.2;fontSize=11;fontColor=#4A3A18;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="860" y="725" width="470" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="attach_committed" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 3;endArrow=none;startArrow=none;strokeColor=#D98200;strokeWidth=1.1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="note_committed" target="committed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attach_failed" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 3;endArrow=none;startArrow=none;strokeColor=#D98200;strokeWidth=1.1;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="note_failed" target="aborted">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_init_active" value="BEGIN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.6;endArrow=block;endFill=1;endSize=8;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="initial" target="active">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_active_partial" value="final statement&lt;br&gt;executed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.6;endArrow=block;endFill=1;endSize=8;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="active" target="partial">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_partial_committed" value="COMMIT succeeds" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.6;endArrow=block;endFill=1;endSize=8;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="partial" target="committed">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="400" />
+              <mxPoint x="890" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_active_failed" value="error or&lt;br&gt;ROLLBACK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.6;endArrow=block;endFill=1;endSize=8;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="active" target="failed">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="430" />
+              <mxPoint x="460" y="645" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_partial_failed" value="failure" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.6;endArrow=block;endFill=1;endSize=8;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="partial" target="failed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_failed_aborted" value="ROLLBACK / undo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.6;endArrow=block;endFill=1;endSize=8;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="failed" target="aborted">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_committed_end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.6;endArrow=block;endFill=1;endSize=8;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="committed" target="final_ok_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_aborted_end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.6;endArrow=block;endFill=1;endSize=8;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="aborted" target="final_abort_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="A transaction reaches Committed only after the COMMIT log record is forced to disk. Failed and Aborted protect atomicity: SQL Server removes or undoes uncommitted changes." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#52696E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="828" width="1360" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

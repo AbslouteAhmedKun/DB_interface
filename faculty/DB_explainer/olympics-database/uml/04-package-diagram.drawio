@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-21T12:00:00.000Z" agent="Olympics DB UML generator" version="24.7.17" type="device">
+  <diagram id="0e5f0fbeac20a77a" name="04 Package - Schema packages and dependencies">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="770" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pkg_ref" value="&lt;b&gt;«package» Reference data&lt;/b&gt; &amp;nbsp;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;2 tables&lt;/font&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;startSize=36;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#DCEEEE;fontColor=#09555B;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#F8FBFB;rounded=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="330" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ref_country" value="&lt;b&gt;country&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;country_id PK · country_name UNIQUE&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_ref">
+          <mxGeometry x="16" y="48" width="298" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ref_sport" value="&lt;b&gt;sport&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;sport_id PK · sport_name UNIQUE&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_ref">
+          <mxGeometry x="16" y="104" width="298" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_games" value="&lt;b&gt;«package» Games &amp;amp; participation&lt;/b&gt; &amp;nbsp;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;6 tables&lt;/font&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;startSize=36;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#DCEEEE;fontColor=#09555B;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#F8FBFB;rounded=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="100" width="360" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_games_games" value="&lt;b&gt;games&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;games_id PK · (game_year, season) UNIQUE · host_country_id FK&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_games">
+          <mxGeometry x="16" y="48" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_games_athlete" value="&lt;b&gt;athlete&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;athlete_id PK · date_of_birth nullable&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_games">
+          <mxGeometry x="16" y="104" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_games_athlete_games" value="&lt;b&gt;athlete_games&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;PK (athlete_id, games_id) · country_id FK&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_games">
+          <mxGeometry x="16" y="160" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_games_coach" value="&lt;b&gt;coach&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;coach_id PK · country_id FK&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_games">
+          <mxGeometry x="16" y="216" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_games_athlete_coach" value="&lt;b&gt;athlete_coach&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;PK (athlete_id, coach_id)&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_games">
+          <mxGeometry x="16" y="272" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_games_referee" value="&lt;b&gt;referee&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;referee_id PK · sport_id FK · country_id FK&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_games">
+          <mxGeometry x="16" y="328" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_comp" value="&lt;b&gt;«package» Competition&lt;/b&gt; &amp;nbsp;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;3 tables&lt;/font&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;startSize=36;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#DCEEEE;fontColor=#09555B;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#F8FBFB;rounded=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="950" y="160" width="360" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_comp_event" value="&lt;b&gt;event&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;event_id PK · games_id FK · sport_id FK · 2 UNIQUE keys&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_comp">
+          <mxGeometry x="16" y="48" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_comp_result" value="&lt;b&gt;result&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;PK (event_id, athlete_id) · 2 composite FKs · CHECKs&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_comp">
+          <mxGeometry x="16" y="104" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_comp_event_referee" value="&lt;b&gt;event_referee&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;PK (event_id, referee_id)&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_comp">
+          <mxGeometry x="16" y="160" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_commercial" value="&lt;b&gt;«package» Sponsorship &amp;amp; organization&lt;/b&gt; &amp;nbsp;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;4 tables&lt;/font&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;startSize=36;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#DCEEEE;fontColor=#09555B;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#F8FBFB;rounded=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="100" width="360" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_commercial_sponsor" value="&lt;b&gt;sponsor&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;sponsor_id PK · company_name UNIQUE · home_country_id FK (nullable)&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_commercial">
+          <mxGeometry x="16" y="48" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_commercial_event_sponsor" value="&lt;b&gt;event_sponsor&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;PK (event_id, sponsor_id) · amount CHECK &amp;gt;= 0&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_commercial">
+          <mxGeometry x="16" y="104" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_commercial_organizer" value="&lt;b&gt;organizer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;organizer_id PK · filtered UNIQUE email&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_commercial">
+          <mxGeometry x="16" y="160" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_commercial_event_organizer" value="&lt;b&gt;event_organizer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;PK (event_id, organizer_id)&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_commercial">
+          <mxGeometry x="16" y="216" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ticket" value="&lt;b&gt;«package» Ticketing&lt;/b&gt; &amp;nbsp;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;1 table&lt;/font&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;startSize=36;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#DCEEEE;fontColor=#09555B;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#F8FBFB;rounded=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="530" width="360" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ticket_ticket" value="&lt;b&gt;ticket&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#52696E&quot;&gt;ticket_id PK · event_id FK · price/quantity CHECK &amp;gt;= 0&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;fontSize=10;fontColor=#13292E;" vertex="1" parent="pkg_ticket">
+          <mxGeometry x="16" y="48" width="328" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_games_ref" value="«use»&lt;br&gt;country, sport" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_games" target="pkg_ref">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_comp_games" value="«use»&lt;br&gt;games, referee,&lt;br&gt;athlete_games" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.45;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_comp" target="pkg_games">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_comp_ref" value="«use» sport" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.15;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_comp" target="pkg_ref">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1004" y="55" />
+              <mxPoint x="205" y="55" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep_commercial_comp" value="«use» event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_commercial" target="pkg_comp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_commercial_ref" value="«use» country (optional)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.1;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_commercial" target="pkg_ref">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1466" y="30" />
+              <mxPoint x="139" y="30" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep_ticket_comp" value="«use» event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.72;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_ticket" target="pkg_comp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1370" y="590" />
+              <mxPoint x="1370" y="326" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" value="Package diagram — schema packages and dependencies" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#09555B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="690" width="1100" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="UML 2.5 · each «package» groups tables that change together · dashed «use» arrows show cross-package foreign-key references" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#52696E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="724" width="1800" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

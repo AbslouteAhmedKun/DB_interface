@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-21T12:00:00.000Z" agent="Olympics DB UML generator" version="24.7.17" type="device">
+  <diagram id="fbced692ff7166ae" name="05 Component - Application and DBMS components">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="990" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Component diagram — Olympics Guide and SQL Server" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#09555B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="14" width="1200" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="UML 2.5 · components, dependencies and database file artifacts" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#52696E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="48" width="700" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="client_panel" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#F2F9F8;strokeColor=#C9D9DB;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="95" width="330" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="client_title" value="Client tier" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#09555B;" vertex="1" parent="1">
+          <mxGeometry x="46" y="104" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="app_panel" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#F2F9F8;strokeColor=#C9D9DB;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="95" width="390" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="app_title" value="Application tier" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#09555B;" vertex="1" parent="1">
+          <mxGeometry x="416" y="104" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ops_panel" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#F2F9F8;strokeColor=#C9D9DB;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="490" width="330" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ops_title" value="Operations" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#09555B;" vertex="1" parent="1">
+          <mxGeometry x="46" y="499" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="db_panel" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#F2F9F8;strokeColor=#C9D9DB;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="95" width="850" height="760" as="geometry" />
+        </mxCell>
+        <mxCell id="db_title" value="Database tier — SQL Server instance OLYMPICS" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#09555B;" vertex="1" parent="1">
+          <mxGeometry x="850" y="104" width="600" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_ui" value="&lt;font style=&quot;font-size:10px&quot;&gt;«component»&lt;/font&gt;&lt;br&gt;&lt;b&gt;Olympics Guide UI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;read views · read-only user&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF6F5;strokeColor=#0B6F76;strokeWidth=1.6;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="155" width="270" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_app" value="&lt;font style=&quot;font-size:10px&quot;&gt;«component»&lt;/font&gt;&lt;br&gt;&lt;b&gt;Application Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;validation · transaction boundary&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF6F5;strokeColor=#0B6F76;strokeWidth=1.6;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="435" y="155" width="320" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_dal" value="&lt;font style=&quot;font-size:10px&quot;&gt;«component»&lt;/font&gt;&lt;br&gt;&lt;b&gt;Data Access Layer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;parameterized SQL · connection pool&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF6F5;strokeColor=#0B6F76;strokeWidth=1.6;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="435" y="315" width="320" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_dba" value="&lt;font style=&quot;font-size:10px&quot;&gt;«component»&lt;/font&gt;&lt;br&gt;&lt;b&gt;DBA console&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;SSMS · DBA&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF6F5;strokeColor=#0B6F76;strokeWidth=1.6;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="535" width="270" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_qp" value="&lt;font style=&quot;font-size:10px&quot;&gt;«component»&lt;/font&gt;&lt;br&gt;&lt;b&gt;Query Processor&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;parse · optimize · execute&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.4;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="160" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_tm" value="&lt;font style=&quot;font-size:10px&quot;&gt;«component»&lt;/font&gt;&lt;br&gt;&lt;b&gt;Transaction Manager&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;BEGIN · COMMIT · ROLLBACK&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.4;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="160" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_sec" value="&lt;font style=&quot;font-size:10px&quot;&gt;«component»&lt;/font&gt;&lt;br&gt;&lt;b&gt;Security Manager&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;logins · roles · permissions&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.4;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="160" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_sm" value="&lt;font style=&quot;font-size:10px&quot;&gt;«component»&lt;/font&gt;&lt;br&gt;&lt;b&gt;Storage Manager&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;buffer pool · pages&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.4;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="340" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_rm" value="&lt;font style=&quot;font-size:10px&quot;&gt;«component»&lt;/font&gt;&lt;br&gt;&lt;b&gt;Recovery Manager&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;undo · redo · backups&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0B6F76;strokeWidth=1.4;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="340" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="art_mdf" value="&lt;font style=&quot;font-size:10px&quot;&gt;«artifact»&lt;/font&gt;&lt;br&gt;&lt;b&gt;olympics.mdf&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;PRIMARY data file&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF4DC;strokeColor=#D98200;strokeWidth=1.5;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="870" y="570" width="170" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="art_ndf" value="&lt;font style=&quot;font-size:10px&quot;&gt;«artifact»&lt;/font&gt;&lt;br&gt;&lt;b&gt;olympics.ndf&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;secondary_fg&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF4DC;strokeColor=#D98200;strokeWidth=1.5;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="570" width="170" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="art_ldf" value="&lt;font style=&quot;font-size:10px&quot;&gt;«artifact»&lt;/font&gt;&lt;br&gt;&lt;b&gt;olympics.ldf&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#52696E&quot;&gt;transaction log&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF4DC;strokeColor=#D98200;strokeWidth=1.5;fontSize=11;fontColor=#13292E;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="570" width="180" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="db_note_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F8FBFB;strokeColor=#C9D9DB;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="710" width="770" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="db_note" value="&lt;div style=&quot;font-size:10.5px;line-height:1.5;color:#13292E;text-align:left;&quot;&gt;&lt;b&gt;Rule:&lt;/b&gt; every write passes the Query Processor. The Transaction Manager starts, commits or rolls back the transaction. The Recovery Manager uses &lt;b&gt;olympics.ldf&lt;/b&gt; for undo / redo and backup recovery. The Storage Manager reads and writes pages in &lt;b&gt;olympics.mdf&lt;/b&gt; (PRIMARY) and &lt;b&gt;olympics.ndf&lt;/b&gt; (secondary_fg). SQL Server enforces all keys and CHECK rules, so the application cannot bypass them.&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10.5;fontColor=#13292E;" vertex="1" parent="1">
+          <mxGeometry x="886" y="722" width="738" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="use_ui_app" value="«use» HTTPS / JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_ui" target="comp_app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use_app_dal" value="«use»" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_app" target="comp_dal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use_dal_db" value="«use» SQL / TDS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_dal" target="comp_qp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="812" y="370" />
+              <mxPoint x="812" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="use_qp_tm" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_qp" target="comp_tm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use_qp_sm" value="read / write pages" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_qp" target="comp_sm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use_tm_rm" value="«use» log" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_tm" target="comp_rm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use_sm_mdf" value="«use» data pages" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_sm" target="art_mdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use_sm_ndf" value="«use» secondary" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_sm" target="art_ndf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use_rm_ldf" value="«use» WAL log" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_rm" target="art_ldf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="505" />
+              <mxPoint x="1340" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="use_dba_sec" value="«use» logins / roles" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_dba" target="comp_sec">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="812" y="577" />
+              <mxPoint x="812" y="78" />
+              <mxPoint x="1545" y="78" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="use_dba_rm" value="«use» backup / restore" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="comp_dba" target="comp_rm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="812" y="603" />
+              <mxPoint x="812" y="490" />
+              <mxPoint x="1275" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" value="Solid arrows show «use» between application components; dashed arrows show dependencies on DBMS services. Artifacts are physical files managed by the DBMS." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#52696E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="920" width="1400" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,661 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-21T12:00:00.000Z" agent="Olympics DB UML generator" version="24.7.17" type="device">
+  <diagram id="55ae6020c2ab3bf9" name="02 Class - Olympics database (16 classes, 21 associations)">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1940" pageHeight="1180" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="country" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;country&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="260" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="country_a0" value="&lt;u&gt;&lt;b&gt;«PK»&lt;/b&gt; country_id : INT &lt;font color=&quot;#52696E&quot;&gt;{identity}&lt;/font&gt;&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="country">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="country_a1" value="country_name : VARCHAR(100) &lt;font color=&quot;#52696E&quot;&gt;{unique}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="country">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="country_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="country">
+          <mxGeometry x="8" y="83" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="country_m0" value="+ validateName() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="country">
+          <mxGeometry x="0" y="88" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sport" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;sport&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="260" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="sport_a0" value="&lt;u&gt;&lt;b&gt;«PK»&lt;/b&gt; sport_id : INT &lt;font color=&quot;#52696E&quot;&gt;{identity}&lt;/font&gt;&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="sport">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sport_a1" value="sport_name : VARCHAR(100) &lt;font color=&quot;#52696E&quot;&gt;{unique}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="sport">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sport_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="sport">
+          <mxGeometry x="8" y="83" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="sport_m0" value="+ validateName() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="sport">
+          <mxGeometry x="0" y="88" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;athlete&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="610" width="260" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_a0" value="&lt;u&gt;&lt;b&gt;«PK»&lt;/b&gt; athlete_id : INT &lt;font color=&quot;#52696E&quot;&gt;{identity}&lt;/font&gt;&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="athlete">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_a1" value="athlete_name : VARCHAR(100)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="athlete">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_a2" value="date_of_birth : DATE &lt;font color=&quot;#52696E&quot;&gt;{nullable}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="athlete">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="athlete">
+          <mxGeometry x="8" y="103" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_m0" value="+ ageOn(date : DATE) : INT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="athlete">
+          <mxGeometry x="0" y="108" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="coach" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;coach&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="900" width="260" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="coach_a0" value="&lt;u&gt;&lt;b&gt;«PK»&lt;/b&gt; coach_id : INT &lt;font color=&quot;#52696E&quot;&gt;{identity}&lt;/font&gt;&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="coach">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="coach_a1" value="coach_name : VARCHAR(100)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="coach">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="coach_a2" value="&lt;b&gt;«FK»&lt;/b&gt; country_id : INT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="coach">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="coach_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="coach">
+          <mxGeometry x="8" y="103" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="coach_m0" value="+ athletes() : athlete[*]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="coach">
+          <mxGeometry x="0" y="108" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="games" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;games&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="80" width="260" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="games_a0" value="&lt;u&gt;&lt;b&gt;«PK»&lt;/b&gt; games_id : INT &lt;font color=&quot;#52696E&quot;&gt;{identity}&lt;/font&gt;&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="games">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="games_a1" value="game_year : SMALLINT &lt;font color=&quot;#52696E&quot;&gt;{CHECK}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="games">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="games_a2" value="season : VARCHAR(10) &lt;font color=&quot;#52696E&quot;&gt;{CHECK}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="games">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="games_a3" value="host_city : VARCHAR(100)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="games">
+          <mxGeometry x="0" y="102" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="games_a4" value="&lt;b&gt;«FK»&lt;/b&gt; host_country_id : INT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="games">
+          <mxGeometry x="0" y="122" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="games_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="games">
+          <mxGeometry x="8" y="143" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="games_m0" value="+ validateYear() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="games">
+          <mxGeometry x="0" y="148" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="games_m1" value="+ validateSeason() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="games">
+          <mxGeometry x="0" y="168" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_games" value="&lt;font style=&quot;font-size:10px&quot;&gt;«association table»&lt;/font&gt;&lt;br&gt;&lt;b&gt;athlete_games&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#0B6F76;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#F3FAF9;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="450" width="260" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_games_a0" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; athlete_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="athlete_games">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_games_a1" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; games_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="athlete_games">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_games_a2" value="&lt;b&gt;«FK»&lt;/b&gt; country_id : INT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="athlete_games">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_games_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="athlete_games">
+          <mxGeometry x="8" y="103" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_games_m0" value="+ isRegisteredFor(games : games) : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="athlete_games">
+          <mxGeometry x="0" y="108" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_coach" value="&lt;font style=&quot;font-size:10px&quot;&gt;«association table»&lt;/font&gt;&lt;br&gt;&lt;b&gt;athlete_coach&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#0B6F76;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#F3FAF9;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="900" width="260" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_coach_a0" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; athlete_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="athlete_coach">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="athlete_coach_a1" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; coach_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="athlete_coach">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="referee" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;referee&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="40" width="260" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="referee_a0" value="&lt;u&gt;&lt;b&gt;«PK»&lt;/b&gt; referee_id : INT &lt;font color=&quot;#52696E&quot;&gt;{identity}&lt;/font&gt;&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="referee">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="referee_a1" value="referee_name : VARCHAR(100)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="referee">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="referee_a2" value="date_of_birth : DATE &lt;font color=&quot;#52696E&quot;&gt;{nullable}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="referee">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="referee_a3" value="&lt;b&gt;«FK»&lt;/b&gt; sport_id : INT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="referee">
+          <mxGeometry x="0" y="102" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="referee_a4" value="&lt;b&gt;«FK»&lt;/b&gt; country_id : INT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="referee">
+          <mxGeometry x="0" y="122" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="referee_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="referee">
+          <mxGeometry x="8" y="143" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="referee_m0" value="+ isEligibleFor(event : event) : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="referee">
+          <mxGeometry x="0" y="148" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;event&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="260" width="260" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="event_a0" value="&lt;u&gt;&lt;b&gt;«PK»&lt;/b&gt; event_id : INT &lt;font color=&quot;#52696E&quot;&gt;{identity}&lt;/font&gt;&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_a1" value="&lt;b&gt;«FK»&lt;/b&gt; games_id : INT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_a2" value="&lt;b&gt;«FK»&lt;/b&gt; sport_id : INT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_a3" value="event_name : VARCHAR(150)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event">
+          <mxGeometry x="0" y="102" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_a4" value="gender_category : VARCHAR(30)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event">
+          <mxGeometry x="0" y="122" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_a5" value="event_date : DATE" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event">
+          <mxGeometry x="0" y="142" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="event">
+          <mxGeometry x="8" y="163" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="event_m0" value="+ isScheduledFor(games : games) : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="event">
+          <mxGeometry x="0" y="168" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="result" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;result&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="700" width="260" height="212" as="geometry" />
+        </mxCell>
+        <mxCell id="result_a0" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; event_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="result">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="result_a1" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; athlete_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="result">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="result_a2" value="games_id : INT &lt;font color=&quot;#52696E&quot;&gt;{FK part}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="result">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="result_a3" value="score : DECIMAL(12,3) &lt;font color=&quot;#52696E&quot;&gt;{nullable}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="result">
+          <mxGeometry x="0" y="102" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="result_a4" value="rank_position : INT &lt;font color=&quot;#52696E&quot;&gt;{nullable, CHECK &gt; 0}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="result">
+          <mxGeometry x="0" y="122" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="result_a5" value="medal : VARCHAR(10) &lt;font color=&quot;#52696E&quot;&gt;{nullable, CHECK}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="result">
+          <mxGeometry x="0" y="142" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="result_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="result">
+          <mxGeometry x="8" y="163" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="result_m0" value="+ validateRank() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="result">
+          <mxGeometry x="0" y="168" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="result_m1" value="+ validateMedal() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="result">
+          <mxGeometry x="0" y="188" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_referee" value="&lt;font style=&quot;font-size:10px&quot;&gt;«association table»&lt;/font&gt;&lt;br&gt;&lt;b&gt;event_referee&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#0B6F76;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#F3FAF9;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="40" width="260" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="event_referee_a0" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; event_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event_referee">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_referee_a1" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; referee_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event_referee">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_sponsor" value="&lt;font style=&quot;font-size:10px&quot;&gt;«association table»&lt;/font&gt;&lt;br&gt;&lt;b&gt;event_sponsor&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#0B6F76;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#F3FAF9;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="270" width="260" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="event_sponsor_a0" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; event_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event_sponsor">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_sponsor_a1" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; sponsor_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event_sponsor">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_sponsor_a2" value="amount : DECIMAL(12,2) &lt;font color=&quot;#52696E&quot;&gt;{nullable, CHECK &gt;= 0}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event_sponsor">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_sponsor_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="event_sponsor">
+          <mxGeometry x="8" y="103" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="event_sponsor_m0" value="+ validateAmount() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="event_sponsor">
+          <mxGeometry x="0" y="108" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_organizer" value="&lt;font style=&quot;font-size:10px&quot;&gt;«association table»&lt;/font&gt;&lt;br&gt;&lt;b&gt;event_organizer&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#0B6F76;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#F3FAF9;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="480" width="260" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="event_organizer_a0" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; event_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event_organizer">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="event_organizer_a1" value="&lt;u&gt;&lt;b&gt;«PK, FK»&lt;/b&gt; organizer_id : INT&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="event_organizer">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;ticket&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="700" width="260" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket_a0" value="&lt;u&gt;&lt;b&gt;«PK»&lt;/b&gt; ticket_id : INT &lt;font color=&quot;#52696E&quot;&gt;{identity}&lt;/font&gt;&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="ticket">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket_a1" value="&lt;b&gt;«FK»&lt;/b&gt; event_id : INT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="ticket">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket_a2" value="category : VARCHAR(50)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="ticket">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket_a3" value="price : DECIMAL(10,2) &lt;font color=&quot;#52696E&quot;&gt;{CHECK &gt;= 0}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="ticket">
+          <mxGeometry x="0" y="102" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket_a4" value="quantity : INT &lt;font color=&quot;#52696E&quot;&gt;{CHECK &gt;= 0}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="ticket">
+          <mxGeometry x="0" y="122" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="ticket">
+          <mxGeometry x="8" y="143" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket_m0" value="+ totalValue() : DECIMAL" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="ticket">
+          <mxGeometry x="0" y="148" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket_m1" value="+ validateStock() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="ticket">
+          <mxGeometry x="0" y="168" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sponsor" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;sponsor&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="140" width="260" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="sponsor_a0" value="&lt;u&gt;&lt;b&gt;«PK»&lt;/b&gt; sponsor_id : INT &lt;font color=&quot;#52696E&quot;&gt;{identity}&lt;/font&gt;&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="sponsor">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sponsor_a1" value="company_name : VARCHAR(100) &lt;font color=&quot;#52696E&quot;&gt;{unique}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="sponsor">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sponsor_a2" value="&lt;b&gt;«FK»&lt;/b&gt; home_country_id : INT &lt;font color=&quot;#52696E&quot;&gt;{nullable}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="sponsor">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sponsor_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="sponsor">
+          <mxGeometry x="8" y="103" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="sponsor_m0" value="+ hasHomeCountry() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="sponsor">
+          <mxGeometry x="0" y="108" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="organizer" value="&lt;font style=&quot;font-size:10px&quot;&gt;«entity»&lt;/font&gt;&lt;br&gt;&lt;b&gt;organizer&lt;/b&gt;" style="swimlane;html=1;whiteSpace=wrap;fontStyle=0;align=center;verticalAlign=middle;startSize=42;horizontal=1;collapsible=0;container=1;recursiveResize=0;fillColor=#09555B;fontColor=#FFFFFF;strokeColor=#0B4D6A;strokeWidth=1.6;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="480" width="260" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="organizer_a0" value="&lt;u&gt;&lt;b&gt;«PK»&lt;/b&gt; organizer_id : INT &lt;font color=&quot;#52696E&quot;&gt;{identity}&lt;/font&gt;&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="organizer">
+          <mxGeometry x="0" y="42" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="organizer_a1" value="organizer_name : VARCHAR(100)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="organizer">
+          <mxGeometry x="0" y="62" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="organizer_a2" value="organizer_email : VARCHAR(150) &lt;font color=&quot;#52696E&quot;&gt;{filtered unique}&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#13292E;whiteSpace=nowrap;" vertex="1" parent="organizer">
+          <mxGeometry x="0" y="82" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="organizer_sep" value="" style="rounded=0;fillColor=#D8E7E8;strokeColor=none;html=1;" vertex="1" parent="organizer">
+          <mxGeometry x="8" y="103" width="244" height="1.5" as="geometry" />
+        </mxCell>
+        <mxCell id="organizer_m0" value="+ validateEmail() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=9;spacingRight=4;overflow=hidden;rotatable=0;fontSize=10;fontColor=#0B4D6A;fontStyle=2;whiteSpace=nowrap;" vertex="1" parent="organizer">
+          <mxGeometry x="0" y="108" width="260" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Class diagram — Olympics database" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;fontColor=#09555B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1056" width="850" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="UML 2.5 · 16 classes · 21 foreign-key associations · composite keys and CHECK rules" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#52696E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1090" width="850" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F8FBFB;strokeColor=#C9D9DB;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="920" width="730" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_txt" value="&lt;div style=&quot;font-size:10px;line-height:1.5;color:#13292E;text-align:left;&quot;&gt;&lt;b&gt;Markers:&lt;/b&gt; &lt;u&gt;«PK»&lt;/u&gt; primary key · «FK» foreign key · {unique} · {nullable} · {identity} · {CHECK ...}&lt;br&gt;&lt;b&gt;Multiplicity:&lt;/b&gt; source end → target end. Example: country &lt;b&gt;1&lt;/b&gt; — &lt;b&gt;0..*&lt;/b&gt; games (hosts).&lt;br&gt;&lt;b&gt;Keys:&lt;/b&gt; games UNIQUE (game_year, season); event UNIQUE (event_id, games_id) and UNIQUE (games_id, sport_id, event_name, gender_category); result PK (event_id, athlete_id) with composite FKs (event_id, games_id) → event and (athlete_id, games_id) → athlete_games.&lt;br&gt;&lt;b&gt;Index:&lt;/b&gt; ux_organizer_email is a filtered unique index (organizer_email IS NOT NULL).&lt;br&gt;&lt;b&gt;Trigger:&lt;/b&gt; trg_event_referee_sport checks referee.sport_id = event.sport_id on event_referee.&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#13292E;" vertex="1" parent="1">
+          <mxGeometry x="1134" y="930" width="702" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_country_games" value="hosts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" edge="1" parent="1" source="country" target="games">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_country_games">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_country_games">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_country_coach" value="country_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="country" target="coach">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="16" y="136" />
+              <mxPoint x="16" y="966" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl3" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_country_coach">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl4" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_country_coach">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_country_referee" value="country_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="country" target="referee">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="22" />
+              <mxPoint x="950" y="22" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl5" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_country_referee">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl6" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_country_referee">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_country_sponsor" value="home_country_id (optional)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.3;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="country" target="sponsor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="118" y="10" />
+              <mxPoint x="1730" y="10" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl7" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_country_sponsor">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl8" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_country_sponsor">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_country_ag" value="country_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="country" target="athlete_games">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="136" />
+              <mxPoint x="350" y="516" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl9" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_country_ag">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl10" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_country_ag">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_sport_referee" value="sport_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sport" target="referee">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="755" y="376" />
+              <mxPoint x="755" y="126" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl11" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_sport_referee">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl12" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_sport_referee">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_sport_event" value="sport_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.62;entryDx=0;entryDy=0;" edge="1" parent="1" source="sport" target="event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl13" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_sport_event">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl14" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_sport_event">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_games_event" value="includes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;" edge="1" parent="1" source="games" target="event">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="755" y="176" />
+              <mxPoint x="755" y="321" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl15" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_games_event">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl16" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_games_event">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_games_ag" value="hosts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="games" target="athlete_games">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl17" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_games_ag">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl18" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_games_ag">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_athlete_ag" value="competes in" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="athlete" target="athlete_games">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="636" />
+              <mxPoint x="350" y="548" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl19" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_athlete_ag">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl20" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_athlete_ag">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_athlete_ac" value="has coaches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="athlete" target="athlete_coach">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="706" />
+              <mxPoint x="350" y="943" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl21" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_athlete_ac">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl22" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_athlete_ac">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_coach_ac" value="coaches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="coach" target="athlete_coach">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl23" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_coach_ac">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl24" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_coach_ac">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_event_result" value="produces" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="event" target="result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl25" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_event_result">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl26" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_event_result">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_ag_result" value="(athlete_id, games_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="athlete_games" target="result">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="529" />
+              <mxPoint x="765" y="764" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl27" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_ag_result">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl28" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_ag_result">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_event_eref" value="assigns" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="event" target="event_referee">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140" y="298" />
+              <mxPoint x="1140" y="83" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl29" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_event_eref">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl30" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_event_eref">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_referee_eref" value="officiates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="referee" target="event_referee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl31" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_referee_eref">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl32" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_referee_eref">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_event_esp" value="receives" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="event" target="event_sponsor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl33" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_event_esp">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl34" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_event_esp">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_sponsor_esp" value="funds" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sponsor" target="event_sponsor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1530" y="206" />
+              <mxPoint x="1530" y="336" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl35" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_sponsor_esp">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl36" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_sponsor_esp">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_event_eorg" value="is run by" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="event" target="event_organizer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140" y="394" />
+              <mxPoint x="1140" y="523" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl37" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_event_eorg">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl38" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_event_eorg">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_organizer_eorg" value="organizes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="organizer" target="event_organizer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl39" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_organizer_eorg">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl40" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_organizer_eorg">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_event_ticket" value="sells" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;strokeWidth=1.5;endArrow=none;startArrow=none;fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="event" target="ticket">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140" y="423" />
+              <mxPoint x="1140" y="796" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl41" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_event_ticket">
+          <mxGeometry x="-0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl42" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#0B4D6A;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_event_ticket">
+          <mxGeometry x="0.84" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
