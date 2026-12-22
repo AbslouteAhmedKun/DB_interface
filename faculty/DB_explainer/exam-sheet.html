@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Printable exam sheet with all slide questions from the DBMS course, the challenge question, the normalization exercise and an answer key.">
+  <title>DBMS Slide Questions · Printable Exam Sheet</title>
+  <style>
+    :root {
+      --ink: #14262b;
+      --muted: #4d6268;
+      --line: #cbd8da;
+      --line-soft: #e2ebec;
+      --accent: #09555b;
+      --accent-soft: #e8f3f2;
+      --paper: #ffffff;
+      --desk: #e9f0f0;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: #edf3f3;
+      border: 1px solid var(--line-soft);
+      padding: 0 3px;
+      border-radius: 3px;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent); }
+
+    /* ---------- Screen toolbar (hidden in print) ---------- */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #083f45;
+      color: #fff;
+      padding: 10px 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+    .toolbar-in {
+      max-width: 210mm;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tb-back { color: #d9efec; font-size: 0.86rem; text-decoration: none; font-weight: 600; }
+    .tb-back:hover { color: #ffd48a; text-decoration: underline; }
+    .tb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .tb-link { color: #d9efec; font-size: 0.84rem; }
+    .tb-link:hover { color: #ffd48a; }
+    .tb-btn {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid #ffd48a;
+      background: #d98200;
+      color: #1b1300;
+      cursor: pointer;
+    }
+    .tb-btn:hover { background: #f0a12a; }
+    .tb-btn:focus-visible, .tb-back:focus-visible, .tb-link:focus-visible {
+      outline: 3px solid #ffd48a;
+      outline-offset: 2px;
+    }
+    .tb-note {
+      max-width: 210mm;
+      margin: 6px auto 0;
+      font-size: 0.76rem;
+      color: #b9d6d4;
+    }
+
+    /* ---------- Paper ---------- */
+    .paper {
+      width: 210mm;
+      max-width: calc(100% - 24px);
+      margin: 18px auto 40px;
+      padding: 16mm 14mm 18mm;
+      background: var(--paper);
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(9, 40, 45, 0.08), 0 16px 40px rgba(9, 40, 45, 0.14);
+    }
+
+    /* ---------- Sheet header ---------- */
+    .sheet-head {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 4mm;
+      margin-bottom: 4.5mm;
+    }
+    .eyebrow {
+      margin: 0 0 1.5mm;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 1.5mm;
+      font-size: 1.7rem;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+    .subtitle { margin: 0 0 3mm; font-size: 0.88rem; color: var(--muted); }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4mm 8mm;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 2.5mm;
+    }
+    .meta-row span { white-space: nowrap; }
+    .instructions {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .instructions strong { color: var(--ink); }
+
+    /* ---------- Sections ---------- */
+    .sheet-section { margin-top: 4.5mm; }
+    .section-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1mm 4mm;
+      margin: 0 0 1.2mm;
+      padding-bottom: 1.2mm;
+      border-bottom: 1.5px solid var(--accent);
+      font-size: 1.06rem;
+      color: var(--accent);
+    }
+    .section-title .mark { font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+    .section-note { margin: 0 0 3mm; font-size: 0.8rem; color: var(--muted); }
+
+    /* ---------- Answer grid on the exam ---------- */
+    .answer-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 4mm;
+      font-size: 0.78rem;
+    }
+    .answer-grid th, .answer-grid td {
+      border: 1px solid #8a9a9d;
+      padding: 2.2mm 1.5mm;
+      text-align: center;
+    }
+    .answer-grid thead th { background: #f1f6f6; font-weight: 700; }
+    .answer-grid td { height: 8mm; font-weight: 700; color: #667c80; }
+
+    /* ---------- Multiple-choice questions ---------- */
+    .question {
+      margin: 0 0 3.6mm;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.5mm 2.5mm; margin-bottom: 0.8mm; }
+    .q-num { font-weight: 800; color: var(--accent); }
+    .q-source {
+      margin-left: auto;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 0.2mm 1.4mm;
+      white-space: nowrap;
+    }
+    .q-text { margin: 0 0 1.4mm; font-weight: 600; }
+    .q-options { list-style: none; margin: 0; padding: 0; }
+    .q-options li {
+      display: flex;
+      gap: 1.8mm;
+      padding: 0.55mm 0;
+      font-size: 0.9rem;
+    }
+    .opt-letter {
+      flex: 0 0 auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      width: 4.2mm;
+    }
+
+    /* ---------- Written answer areas ---------- */
+    .write-lines { margin: 2mm 0 0; }
+    .write-line { height: 8.6mm; border-bottom: 1px solid #9aa9ac; }
+    .work-grid { display: grid; gap: 3.5mm; margin-top: 2.5mm; }
+    .work-box {
+      border: 1px solid #9aa9ac;
+      border-radius: 2px;
+      padding: 2.2mm 3mm;
+      min-height: 34mm;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .work-box h3 { margin: 0 0 1mm; font-size: 0.84rem; color: var(--accent); }
+    .work-box p { margin: 0; font-size: 0.76rem; color: var(--muted); }
+    .task-list { margin: 1.5mm 0 0; padding-left: 5mm; font-size: 0.88rem; }
+    .task-list li { margin-bottom: 0.8mm; }
+
+    /* ---------- Tables ---------- */
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin: 1.5mm 0 2.5mm;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.data th, table.data td {
+      border: 1px solid #8a9a9d;
+      padding: 1.3mm 2mm;
+      text-align: left;
+    }
+    table.data th { background: #f1f6f6; font-weight: 700; font-size: 0.74rem; }
+    table.data td.num, table.data th.num { text-align: right; font-family: var(--mono); }
+    .table-caption { margin: 0 0 0.6mm; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    /* ---------- Answer key ---------- */
+    .page-break { break-before: page; page-break-before: always; }
+    .key-head {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 3.5mm;
+      margin-bottom: 4mm;
+    }
+    .key-head h1 { margin-bottom: 1mm; }
+    .key-warning {
+      margin: 0;
+      padding: 2.4mm 3mm;
+      border: 1px solid #b8c7c9;
+      background: #f4f8f8;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .key-grid { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 0.82rem; break-inside: avoid; }
+    .key-grid th, .key-grid td { border: 1px solid #8a9a9d; padding: 1.5mm 1mm; text-align: center; }
+    .key-grid thead th, .key-grid tbody th { background: #f1f6f6; font-weight: 700; }
+    .key-grid td { font-weight: 800; color: var(--accent); }
+
+    .key-list { margin: 0; padding-left: 7mm; }
+    .key-list li {
+      margin-bottom: 2.4mm;
+      padding-left: 1mm;
+      font-size: 0.86rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .key-list .ans {
+      display: inline-block;
+      min-width: 5.5mm;
+      margin-right: 1.2mm;
+      padding: 0 1.4mm;
+      border: 1px solid #8a9a9d;
+      border-radius: 2px;
+      background: #f1f6f6;
+      font-family: var(--mono);
+      font-weight: 800;
+      text-align: center;
+    }
+    .key-subhead {
+      margin: 5mm 0 1.8mm;
+      padding-bottom: 1mm;
+      border-bottom: 1px solid var(--line);
+      font-size: 1rem;
+      color: var(--accent);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .key-block { font-size: 0.87rem; }
+    .key-block p { margin: 0 0 2mm; }
+    .key-block ul { margin: 0 0 2mm; padding-left: 5.5mm; }
+    .key-block li { margin-bottom: 0.9mm; }
+    .key-tables {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1.1fr;
+      gap: 3.5mm;
+      margin: 2mm 0 3mm;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .key-tables table.data { margin: 0; font-size: 0.74rem; }
+    .key-tables table.data th, .key-tables table.data td { padding: 1mm 1.4mm; }
+    .key-tables .table-caption { margin-bottom: 0.8mm; }
+    .fds { display: flex; flex-wrap: wrap; gap: 1.5mm 6mm; padding: 0; margin: 0 0 2mm; list-style: none; font-size: 0.86rem; }
+
+    /* ---------- Print ---------- */
+    @page { size: A4; margin: 13mm 13mm 14mm; }
+
+    @media print {
+      html { scroll-behavior: auto; }
+      body { background: #fff; font-size: 10pt; line-height: 1.38; }
+      .toolbar, .no-print { display: none !important; }
+      .paper {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      a { color: inherit; text-decoration: none; }
+      code { background: #f2f5f5; border-color: #d5dcdc; }
+      .eyebrow { color: #000; }
+      .section-title, .key-subhead, .q-num, .key-grid td { color: #000; }
+      .subtitle, .instructions, .section-note, .tb-note, .key-warning, .table-caption, .opt-letter, .q-source, .work-box p { color: #333; }
+      .sheet-head, .key-head { border-bottom-color: #000; }
+      .section-title { border-bottom-color: #000; }
+      .answer-grid thead th, .key-grid thead th, .key-grid tbody th, table.data th, .key-list .ans { background: #f0f0f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .key-head, .sheet-section > .section-title { break-after: avoid; page-break-after: avoid; }
+      .question, .work-box, table.data, .key-tables, .answer-grid, .key-grid, .key-list li { break-inside: avoid; page-break-inside: avoid; }
+      .write-line { border-bottom-color: #666; }
+      .fds { font-size: 10pt; }
+    }
+
+    @media (max-width: 760px) {
+      .paper { padding: 22px 16px 26px; }
+      .key-tables { grid-template-columns: 1fr; }
+      .q-source { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-in">
+      <a class="tb-back" href="index.html#quiz">← Back to the guide</a>
+      <div class="tb-actions">
+        <a class="tb-link" href="#answer-key">Jump to answer key</a>
+        <button class="tb-btn" id="print-btn" type="button">Print or save as PDF</button>
+      </div>
+    </div>
+    <p class="tb-note">The answer key starts on a new page. Print all pages, or print only the first pages to test yourself.</p>
+  </div>
+
+  <main class="paper">
+    <!-- ================= EXAM ================= -->
+    <header class="sheet-head">
+      <p class="eyebrow">Olympics DBMS Visual Guide · Revision sheet</p>
+      <h1>Database Systems — Slide Question Exam Sheet</h1>
+      <p class="subtitle">All 18 multiple-choice questions from the slide decks, the challenge question, and the normalization exercise.</p>
+      <div class="meta-row">
+        <span>Name: ______________________________</span>
+        <span>Date: ________________</span>
+        <span>Score: ________ / 18</span>
+      </div>
+      <p class="instructions"><strong>Instructions:</strong> Choose one answer for each multiple-choice question and write its letter in the answer grid. Answer the challenge question in the lines given. Show your tables and functional dependencies for the normalization exercise. The answer key is on a separate page at the end.</p>
+    </header>
+
+    <table class="answer-grid" aria-label="Multiple-choice answer grid">
+      <thead>
+        <tr><th scope="col">Question</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Answer</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+      <thead>
+        <tr><th scope="col">Question</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th><th scope="col">15</th><th scope="col">16</th><th scope="col">17</th><th scope="col">18</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Answer</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <section class="sheet-section" aria-labelledby="sec-a">
+      <h2 class="section-title" id="sec-a">Section A — Chapter 1 Quick Practice <span class="mark">Questions 1–6 · 1 mark each</span></h2>
+      <p class="section-note">Question 6 is the DDL exam question from the DDL worked example.</p>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 1</span><span class="q-source">Quick Practice 1</span></div>
+        <p class="q-text">In a Student table, what is “Age”?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>Record / Tuple</span></li>
+          <li><span class="opt-letter">B.</span><span>Column / Field / Attribute</span></li>
+          <li><span class="opt-letter">C.</span><span>Cell / Value</span></li>
+          <li><span class="opt-letter">D.</span><span>Metadata</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 2</span><span class="q-source">Quick Practice 2</span></div>
+        <p class="q-text">What is one complete student row called?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>Column / Field</span></li>
+          <li><span class="opt-letter">B.</span><span>Record / Tuple</span></li>
+          <li><span class="opt-letter">C.</span><span>Domain</span></li>
+          <li><span class="opt-letter">D.</span><span>Metadata</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 3</span><span class="q-source">Quick Practice 3</span></div>
+        <p class="q-text">What is the value at Row 2 × Age?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>Cell / Value</span></li>
+          <li><span class="opt-letter">B.</span><span>Record / Tuple</span></li>
+          <li><span class="opt-letter">C.</span><span>Key attribute</span></li>
+          <li><span class="opt-letter">D.</span><span>Table / Relation</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 4</span><span class="q-source">Quick Practice 4</span></div>
+        <p class="q-text">What describes the type and rules of a column?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>Data</span></li>
+          <li><span class="opt-letter">B.</span><span>Metadata</span></li>
+          <li><span class="opt-letter">C.</span><span>Instance</span></li>
+          <li><span class="opt-letter">D.</span><span>Query</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 5</span><span class="q-source">Quick Practice 5</span></div>
+        <p class="q-text">Who stores and manages persistent data?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>The client browser</span></li>
+          <li><span class="opt-letter">B.</span><span>The application program</span></li>
+          <li><span class="opt-letter">C.</span><span>The database / DBMS server</span></li>
+          <li><span class="opt-letter">D.</span><span>The report viewer</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 6</span><span class="q-source">DDL exam question</span></div>
+        <p class="q-text">Which command creates a table?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>INSERT</span></li>
+          <li><span class="opt-letter">B.</span><span>SELECT</span></li>
+          <li><span class="opt-letter">C.</span><span>CREATE TABLE</span></li>
+          <li><span class="opt-letter">D.</span><span>UPDATE</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="sheet-section" aria-labelledby="sec-b">
+      <h2 class="section-title" id="sec-b">Section B — Review and Practice: Conceptual Review <span class="mark">Questions 7–13 · 1 mark each</span></h2>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 7</span><span class="q-source">Conceptual review 1</span></div>
+        <p class="q-text">Which statement correctly distinguishes a candidate key, a primary key and a foreign key?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>A primary key is any minimal superkey; a candidate key is the one chosen by the designer; a foreign key must be unique in its own table.</span></li>
+          <li><span class="opt-letter">B.</span><span>A candidate key is a minimal superkey; the primary key is the candidate key chosen by the designer; a foreign key is an attribute in one table that references the primary key of another table.</span></li>
+          <li><span class="opt-letter">C.</span><span>A foreign key must always be a superkey of its table.</span></li>
+          <li><span class="opt-letter">D.</span><span>A candidate key may contain NULL, but a primary key may not.</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 8</span><span class="q-source">Conceptual review 2</span></div>
+        <p class="q-text">Weak entity vs strong entity — why can a weak entity not stand alone?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>It has no attributes.</span></li>
+          <li><span class="opt-letter">B.</span><span>It has no key of its own; it depends on an owner entity and is identified by the owner's key plus a partial key.</span></li>
+          <li><span class="opt-letter">C.</span><span>It cannot have relationships with other entities.</span></li>
+          <li><span class="opt-letter">D.</span><span>It must be stored outside the database.</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 9</span><span class="q-source">Conceptual review 3</span></div>
+        <p class="q-text">Why can a table be in 3NF but still violate BCNF?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>3NF allows repeating groups.</span></li>
+          <li><span class="opt-letter">B.</span><span>3NF allows transitive dependencies.</span></li>
+          <li><span class="opt-letter">C.</span><span>BCNF is stricter: every determinant must be a candidate key; overlapping candidate keys can leave a non-candidate determinant that 3NF permits.</span></li>
+          <li><span class="opt-letter">D.</span><span>3NF applies only to tables without a primary key.</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 10</span><span class="q-source">Conceptual review 4</span></div>
+        <p class="q-text">Clustered vs non-clustered index — what is the difference?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>A clustered index is a separate structure with row locators; many can exist per table. A non-clustered index sets physical row order; only one exists.</span></li>
+          <li><span class="opt-letter">B.</span><span>A clustered index determines physical row order and only one exists per table; a non-clustered index is a separate structure with row locators and many can exist.</span></li>
+          <li><span class="opt-letter">C.</span><span>Clustered indexes work only on text columns; non-clustered indexes work only on numbers.</span></li>
+          <li><span class="opt-letter">D.</span><span>They are the same; only the name differs.</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 11</span><span class="q-source">Conceptual review 5</span></div>
+        <p class="q-text">Explain ACID with a banking system example. Which answer is correct?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>Atomicity: debit and credit happen together or not at all. Consistency: rules and constraints hold before and after. Isolation: concurrent transfers do not see half-finished work. Durability: a committed transfer survives a crash.</span></li>
+          <li><span class="opt-letter">B.</span><span>Atomicity: transfers are fast. Consistency: all accounts have the same balance. Isolation: customers cannot see their balance. Durability: transfers are stored in memory only.</span></li>
+          <li><span class="opt-letter">C.</span><span>ACID applies only to NoSQL databases; SQL databases use BASE.</span></li>
+          <li><span class="opt-letter">D.</span><span>Atomicity means the transfer can be retried; Isolation means accounts are locked forever.</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 12</span><span class="q-source">Conceptual review 6</span></div>
+        <p class="q-text">Optimistic vs pessimistic concurrency control — what is the difference?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>Pessimistic checks a version only at commit; optimistic locks rows before reading.</span></li>
+          <li><span class="opt-letter">B.</span><span>Pessimistic locks rows before reading or changing them; optimistic checks a version or timestamp at update time and retries if the row changed.</span></li>
+          <li><span class="opt-letter">C.</span><span>Both use no locks and never retry.</span></li>
+          <li><span class="opt-letter">D.</span><span>Optimistic control works only for single-user databases.</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 13</span><span class="q-source">Conceptual review 7</span></div>
+        <p class="q-text">When would you choose NoSQL over a relational database?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>When you need strict multi-table ACID transactions for money movement.</span></li>
+          <li><span class="opt-letter">B.</span><span>When data is structured and has many complex JOIN relationships.</span></li>
+          <li><span class="opt-letter">C.</span><span>When data is massive, semi-structured or rapidly changing, and horizontal scale and a flexible schema matter more than strict joins and ACID.</span></li>
+          <li><span class="opt-letter">D.</span><span>Never; NoSQL cannot store data.</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="sheet-section" aria-labelledby="sec-c">
+      <h2 class="section-title" id="sec-c">Section C — Architectural Decision Checklist <span class="mark">Questions 14–18 · 1 mark each</span></h2>
+      <p class="section-note">Questions 14–17: choose SQL (relational) or NoSQL (non-relational). Question 18: choose the correct term.</p>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 14</span><span class="q-source">Decision checklist 1</span></div>
+        <p class="q-text">Is your data structure predictable and relational, with complex JOIN relationships and well-defined tables? Which choice fits?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>SQL (relational)</span></li>
+          <li><span class="opt-letter">B.</span><span>NoSQL (non-relational)</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 15</span><span class="q-source">Decision checklist 2</span></div>
+        <p class="q-text">Do you require zero risk of transactional errors (for example money movement)? Which choice fits?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>SQL (relational)</span></li>
+          <li><span class="opt-letter">B.</span><span>NoSQL (non-relational)</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 16</span><span class="q-source">Decision checklist 3</span></div>
+        <p class="q-text">Are you processing massive unstructured or semi-structured data (for example JSON documents or key-value data)? Which choice fits?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>SQL (relational)</span></li>
+          <li><span class="opt-letter">B.</span><span>NoSQL (non-relational)</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 17</span><span class="q-source">Decision checklist 4</span></div>
+        <p class="q-text">Do you need instant, massive horizontal scale across distributed server clusters? Which choice fits?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>SQL (relational)</span></li>
+          <li><span class="opt-letter">B.</span><span>NoSQL (non-relational)</span></li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <div class="q-head"><span class="q-num">Question 18</span><span class="q-source">Decision checklist 5</span></div>
+        <p class="q-text">Modern enterprise applications often use both SQL for transactions and NoSQL for caching or analytics. What is this called?</p>
+        <ul class="q-options">
+          <li><span class="opt-letter">A.</span><span>Sharding</span></li>
+          <li><span class="opt-letter">B.</span><span>Polyglot persistence</span></li>
+          <li><span class="opt-letter">C.</span><span>Denormalization</span></li>
+          <li><span class="opt-letter">D.</span><span>Replication</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="sheet-section" aria-labelledby="sec-d">
+      <h2 class="section-title" id="sec-d">Section D — Challenge Question <span class="mark">Question 19 · Chapter 1</span></h2>
+      <p class="q-text">Question 19. Explain “client → server → database” using a university registration example.</p>
+      <p class="section-note">Write your answer in the lines below. Include the role of the client, the application server and the database server.</p>
+      <div class="write-lines" aria-label="Answer lines for question 19">
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </section>
+
+    <section class="sheet-section" aria-labelledby="sec-e">
+      <h2 class="section-title" id="sec-e">Section E — Practice Exercise: Normalize the Orders Table <span class="mark">Question 20 · 0NF to 3NF</span></h2>
+      <p class="q-text">Question 20. Decompose the table below into 1NF, 2NF and 3NF, and identify the functional dependencies at each step.</p>
+      <p class="table-caption">Orders — unnormalized table (0NF)</p>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>OrderID</th><th>CustomerName</th><th>ProductID</th><th>ProductName</th><th class="num">Qty</th><th class="num">UnitPrice</th></tr></thead>
+          <tbody>
+            <tr><td>5001</td><td>Mona Ali</td><td>P10</td><td>Laptop</td><td class="num">1</td><td class="num">18000</td></tr>
+            <tr><td>5001</td><td>Mona Ali</td><td>P22</td><td>Mouse</td><td class="num">2</td><td class="num">150</td></tr>
+            <tr><td>5002</td><td>Omar Said</td><td>P10</td><td>Laptop</td><td class="num">1</td><td class="num">18000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol class="task-list">
+        <li>Write the key and the functional dependencies for 1NF.</li>
+        <li>Remove partial dependencies and show the tables in 2NF.</li>
+        <li>Check 3NF, name each table and its key, and add the foreign keys.</li>
+      </ol>
+      <div class="work-grid">
+        <div class="work-box">
+          <h3>Step 1 — 1NF, key and functional dependencies</h3>
+          <p>Write the key and each dependency.</p>
+        </div>
+        <div class="work-box">
+          <h3>Step 2 — 2NF tables</h3>
+          <p>Draw the tables that remove partial dependencies.</p>
+        </div>
+        <div class="work-box">
+          <h3>Step 3 — 3NF check and foreign keys</h3>
+          <p>Name each table, its key, its foreign keys and the result of the 3NF check.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ANSWER KEY ================= -->
+    <section class="page-break" id="answer-key" aria-labelledby="key-title">
+      <header class="key-head">
+        <p class="eyebrow">Answer key · Separate page</p>
+        <h1 id="key-title">Answer Key — Slide Question Exam Sheet</h1>
+        <p class="key-warning">Use this page only after you finish the exam. In print, it starts on a new page.</p>
+      </header>
+
+      <h2 class="key-subhead">Multiple-choice answers (Questions 1–18)</h2>
+      <table class="key-grid" aria-label="Quick answer grid">
+        <thead>
+          <tr><th scope="col">Question</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Answer</th><td>B</td><td>B</td><td>A</td><td>B</td><td>C</td><td>C</td><td>B</td><td>B</td><td>C</td></tr>
+        </tbody>
+        <thead>
+          <tr><th scope="col">Question</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th><th scope="col">15</th><th scope="col">16</th><th scope="col">17</th><th scope="col">18</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Answer</th><td>B</td><td>A</td><td>B</td><td>C</td><td>A</td><td>A</td><td>B</td><td>B</td><td>B</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="key-subhead">Answer explanations</h2>
+      <ol class="key-list">
+        <li><span class="ans">B</span> <strong>Column / Field / Attribute.</strong> Age is a column, also called a field or attribute. It stores one property, and every Age value uses the same data type.</li>
+        <li><span class="ans">B</span> <strong>Record / Tuple.</strong> One complete student row is a record, also called a tuple. In the slide example, the row for StudentID 1002 (Omar, 21, IS) is one complete record.</li>
+        <li><span class="ans">A</span> <strong>Cell / Value.</strong> A cell is the intersection of one row and one column. In the slide Student table, Row 2 (Omar) × Age has the value 21.</li>
+        <li><span class="ans">B</span> <strong>Metadata.</strong> Metadata is data about data: column names, data types, keys, constraints and relationships. The slide calls StudentID “INT, primary key, NOT NULL, unique”.</li>
+        <li><span class="ans">C</span> <strong>The database / DBMS server.</strong> The database / DBMS server stores persistent data and manages access to it. The client displays results, and the application server applies business rules.</li>
+        <li><span class="ans">C</span> <strong>CREATE TABLE.</strong> CREATE TABLE is a DDL command that defines columns, data types and constraints. INSERT, UPDATE and DELETE are DML; SELECT is DQL.</li>
+        <li><span class="ans">B</span> <strong>A candidate key is a minimal superkey; the primary key is the candidate key chosen by the designer; a foreign key is an attribute in one table that references the primary key of another table.</strong> A candidate key is a minimal superkey; the designer picks one candidate key as the primary key. A foreign key is an attribute in one relation that references the primary key of another relation (for example instructor.dept_name → department.dept_name).</li>
+        <li><span class="ans">B</span> <strong>It has no key of its own; it depends on an owner entity and is identified by the owner's key plus a partial key.</strong> A weak entity depends on another entity and has no key of its own. The slides use a child in a parent/child relation: it is identified by the parent key plus a partial key, so it cannot exist without its owner.</li>
+        <li><span class="ans">C</span> <strong>BCNF is stricter: every determinant must be a candidate key; overlapping candidate keys can leave a non-candidate determinant that 3NF permits.</strong> BCNF requires every determinant to be a candidate key. In the slide StudentCourseInstructor table, Instructor → Course holds, but Instructor is not a candidate key (the candidate keys are {Student, Course} and {Student, Instructor}), so the table is in 3NF but violates BCNF.</li>
+        <li><span class="ans">B</span> <strong>A clustered index determines physical row order and only one exists per table; a non-clustered index is a separate structure with row locators and many can exist.</strong> The clustered index defines the physical order of rows, so a table can have only one. Non-clustered (secondary) indexes are separate structures pointing to row locators, and a table can have many.</li>
+        <li><span class="ans">A</span> <strong>Atomicity: debit and credit happen together or not at all. Consistency: rules and constraints hold before and after. Isolation: concurrent transfers do not see half-finished work. Durability: a committed transfer survives a crash.</strong> A $500 transfer debits one account and credits another. Atomicity makes the pair all or nothing; consistency keeps constraints true; isolation hides uncommitted work from other transactions; durability keeps a committed transfer after a crash.</li>
+        <li><span class="ans">B</span> <strong>Pessimistic locks rows before reading or changing them; optimistic checks a version or timestamp at update time and retries if the row changed.</strong> Pessimistic control prevents conflicts by locking rows before use, so others wait. Optimistic control assumes conflicts are rare: it updates only if the version or timestamp still matches, otherwise it retries.</li>
+        <li><span class="ans">C</span> <strong>When data is massive, semi-structured or rapidly changing, and horizontal scale and a flexible schema matter more than strict joins and ACID.</strong> NoSQL fits massive, unstructured or semi-structured data (JSON documents, key-value, graphs, wide columns) that must scale out horizontally. Relational SQL still fits structured data with complex joins and strict ACID.</li>
+        <li><span class="ans">A</span> <strong>SQL (relational).</strong> Choose SQL when you have complex JOIN relationships and well-defined tables.</li>
+        <li><span class="ans">A</span> <strong>SQL (relational).</strong> Choose SQL for mandatory ACID consistency, such as a bank transfer or financial record.</li>
+        <li><span class="ans">B</span> <strong>NoSQL (non-relational).</strong> Choose NoSQL for JSON documents, key-value data, graphs or wide-column data that do not fit fixed tables.</li>
+        <li><span class="ans">B</span> <strong>NoSQL (non-relational).</strong> Choose NoSQL to scale out across distributed server clusters; relational systems typically scale up with a bigger server.</li>
+        <li><span class="ans">B</span> <strong>Polyglot persistence.</strong> Polyglot persistence means using several database types together: SQL for the transactional system of record and NoSQL for caching, search or analytics.</li>
+      </ol>
+
+      <h2 class="key-subhead">Question 19 — Challenge question: model answer</h2>
+      <div class="key-block">
+        <p><strong>Question:</strong> Explain “client → server → database” using a university registration example.</p>
+        <p><strong>Model answer:</strong> The student clicks “Register in DBMS course” on the client (browser or app). The client sends the request to the application server. The server checks business rules such as prerequisites, capacity and registration rules, then prepares SQL such as <code>INSERT INTO Enrollment ...</code> or a <code>SELECT</code> to check the course. The database server (DBMS) parses the SQL, checks permissions, validates keys and constraints, executes the statement and returns a success message or an error. The application server passes the result to the client, which shows the confirmation or the error. In a three-tier system: client = presentation, application server = logic, database server = persistent data.</p>
+      </div>
+
+      <h2 class="key-subhead">Question 20 — Normalization exercise: step-by-step solution</h2>
+      <div class="key-block">
+        <p><strong>Step 1 — 1NF and functional dependencies.</strong> Each cell holds one atomic value and there are no repeating groups. The key of one order line is the composite key <code>{OrderID, ProductID}</code>.</p>
+        <p style="margin-bottom:1mm;">The functional dependencies are:</p>
+        <ul class="fds">
+          <li><code>OrderID → CustomerName</code></li>
+          <li><code>ProductID → ProductName, UnitPrice</code></li>
+          <li><code>{OrderID, ProductID} → Qty</code></li>
+        </ul>
+        <p>CustomerName repeats on every line of the same order, and ProductName/UnitPrice repeat on every order line for the same product — the redundancy that normalization removes.</p>
+
+        <p><strong>Step 2 — 2NF: remove partial dependencies.</strong> CustomerName depends only on <code>OrderID</code>, not on ProductID. ProductName and UnitPrice depend only on <code>ProductID</code>, not on OrderID. Split into three tables:</p>
+        <div class="key-tables">
+          <div>
+            <p class="table-caption">Orders(OrderID, CustomerName)</p>
+            <table class="data">
+              <thead><tr><th>OrderID</th><th>CustomerName</th></tr></thead>
+              <tbody>
+                <tr><td>5001</td><td>Mona Ali</td></tr>
+                <tr><td>5002</td><td>Omar Said</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p class="table-caption">Products(ProductID, ProductName, UnitPrice)</p>
+            <table class="data">
+              <thead><tr><th>ProductID</th><th>ProductName</th><th class="num">UnitPrice</th></tr></thead>
+              <tbody>
+                <tr><td>P10</td><td>Laptop</td><td class="num">18000</td></tr>
+                <tr><td>P22</td><td>Mouse</td><td class="num">150</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p class="table-caption">OrderLines(OrderID, ProductID, Quantity)</p>
+            <table class="data">
+              <thead><tr><th>OrderID</th><th>ProductID</th><th class="num">Quantity</th></tr></thead>
+              <tbody>
+                <tr><td>5001</td><td>P10</td><td class="num">1</td></tr>
+                <tr><td>5001</td><td>P22</td><td class="num">2</td></tr>
+                <tr><td>5002</td><td>P10</td><td class="num">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p><strong>Step 3 — 3NF: check transitive dependencies.</strong> <strong>Orders(OrderID, CustomerName)</strong>: key OrderID → CustomerName, no transitive dependency. <strong>Products(ProductID, ProductName, UnitPrice)</strong>: key ProductID → ProductName, UnitPrice, no transitive dependency. <strong>OrderLines(OrderID, ProductID, Qty)</strong>: key {OrderID, ProductID} → Qty, no partial dependency. All three tables are in 3NF. Add foreign keys <code>OrderLines.OrderID → Orders.OrderID</code> and <code>OrderLines.ProductID → Products.ProductID</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var printBtn = document.getElementById('print-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', function () { window.print(); });
+    }
+  </script>
+</body>
+</html>

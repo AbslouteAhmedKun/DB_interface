@@ -1,0 +1,81 @@
+/* Diagram styling: ER figure, star schema, transaction state flow and the slide figure library. */
+
+/* ---------- ER figure ---------- */
+.er-figure { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 10px; box-shadow: var(--shadow); margin-bottom: 18px; }
+.er-svg { display: block; width: 100%; height: auto; }
+.er-line { stroke: #7a9da1; stroke-width: 1.7; }
+.er-entity rect { fill: var(--primary); }
+.er-entity text { fill: #fff; font-family: var(--font); font-size: 15px; font-weight: 750; text-anchor: middle; letter-spacing: 0.02em; }
+.er-assoc rect { fill: #0b6f76; stroke: #ffd48a; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.er-assoc .er-sub { font-size: 9px; font-weight: 500; fill: #ffd48a; letter-spacing: 0.05em; }
+.er-rel polygon { fill: #fff4dc; stroke: #d98200; stroke-width: 1.6; }
+.er-rel text { fill: #6e4300; font-family: var(--font); font-size: 13px; font-weight: 700; text-anchor: middle; }
+.er-card text { fill: #b42318; font-family: var(--mono); font-size: 14px; font-weight: 800; text-anchor: middle; }
+.er-legend, .schema-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 0.82rem; color: var(--muted); align-items: center; }
+.er-legend span, .schema-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lg { display: inline-block; width: 13px; height: 13px; border-radius: 4px; }
+.lg-entity { background: var(--primary); }
+.lg-rel { background: #fff4dc; border: 1.5px solid #d98200; transform: rotate(45deg) scale(0.85); }
+.lg-assoc { background: #0b6f76; border: 1.5px dashed #ffd48a; }
+.lg-core { background: var(--primary); }
+.lg-assoc2 { background: #cfe7ee; border: 1.5px solid var(--primary-2); }
+.lg-arrow { background: none; width: 22px; height: 2px; border-radius: 0; background: #7d9ca0; position: relative; }
+/* ---------- Star schema ---------- */
+.star-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); margin: 16px 0; }
+.star-svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.star-fact rect { fill: var(--primary); }
+.star-fact text { fill: #fff; font-family: var(--font); font-size: 14px; font-weight: 750; text-anchor: middle; }
+.star-fact .star-sub { font-size: 10px; font-weight: 500; fill: #bfe0de; }
+.star-dim rect { fill: #fff4dc; stroke: #d98200; stroke-width: 1.4; }
+.star-dim text { fill: #6e4300; font-family: var(--font); font-size: 13px; font-weight: 650; text-anchor: middle; }
+.star-line { stroke: #9fb8bb; stroke-width: 1.5; stroke-dasharray: 4 3; }
+/* ---------- Transaction states flow ---------- */
+.state-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 12px; }
+.state-chip { display: inline-block; padding: 7px 12px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: 0.82rem; font-weight: 700; }
+.state-chip.ok { background: var(--ok-soft); color: #0a5b39; }
+.state-chip.bad { background: #fff1ef; color: #8c2418; }
+.state-arrow { color: #7b9398; font-family: var(--mono); font-size: 0.8rem; }
+/* ---------- Slide figure library (inline SVG diagrams) ---------- */
+.slide-fig {
+  margin: 18px 0 20px; padding: 14px 16px 12px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.fig-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 9px; }
+.fig-kicker {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  background: var(--accent-soft); border: 1px solid #efd7a8; color: #7b5a00;
+  font-size: 0.67rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+.fig-ref { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+.fig-scroll { overflow-x: auto; }
+.fig-svg { display: block; width: 100%; height: auto; font-family: var(--font); }
+.slide-fig figcaption { margin-top: 9px; font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+.fig-panel { fill: #f8fbfb; stroke: var(--line); stroke-width: 1.5; }
+.fig-title { font-size: 15px; font-weight: 750; fill: #083f45; }
+.fig-sub { font-size: 11.5px; fill: var(--muted); }
+.fig-note { font-size: 11.5px; fill: #455e64; }
+.fig-name { font-size: 12.5px; font-weight: 700; fill: #13292e; }
+.fig-amber { font-size: 10.5px; font-weight: 700; fill: #6e4300; }
+.fig-label { font-size: 11px; font-weight: 800; letter-spacing: 0.07em; fill: var(--primary); }
+.fig-label-accent { fill: #8a5000; }
+.fig-label-info { fill: var(--info); }
+.fig-arrow-label { font-size: 10px; font-weight: 700; fill: #546d74; }
+.fig-arrow-label-accent { fill: #8a5000; }
+.fig-arrow-label-ok { fill: #0a5b39; }
+.fig-node { fill: var(--primary); }
+.fig-node-2 { fill: var(--primary-2); }
+.fig-soft { fill: var(--primary-soft); stroke: #b7d9d8; stroke-width: 1.5; }
+.fig-warm { fill: var(--accent-soft); stroke: #ebc07a; stroke-width: 1.5; }
+.fig-cool { fill: var(--info-soft); stroke: #b8d1ee; stroke-width: 1.5; }
+.fig-white { fill: #fff; font-size: 12px; font-weight: 700; }
+.fig-white-sm { font-size: 10.5px; }
+.fig-white-soft { fill: #d9efec; font-size: 11.5px; }
+.fig-white-mono { font-family: var(--mono); font-size: 12px; font-weight: 700; fill: #fff; }
+.fig-box-text { font-size: 12px; font-weight: 650; fill: var(--ink); }
+.fig-mono-small { font-family: var(--mono); font-size: 10px; fill: #0b4349; }
+.fig-line { fill: none; stroke: #6f9296; stroke-width: 1.8; }
+.fig-arrow { fill: none; stroke: #6f9296; stroke-width: 2; }
+.fig-arrow-accent { fill: none; stroke: var(--accent); stroke-width: 2.1; }
+.fig-key-label { font-family: var(--mono); font-size: 13px; font-weight: 800; fill: #b42318; }
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
